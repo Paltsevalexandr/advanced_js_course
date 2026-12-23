@@ -1,22 +1,4 @@
-//- Does b = a create a new array?
-// What would a === b return?
- 
-// let x = [];
- 
-// let a = [1];
-// let b = a; //shallow copy? same/shared memory location  - reference value = memory location = address
-// b.push(2);
-// console.log(a); //[1,2]
-// console.log(b); //[1,2]
-// console.log(a===b); //true
- 
- 
-//nested objects: shallow vs deep is object sharing memory location for the nested objects or no?
-let obj = {
-    address: {
-        zipcode: "ABC"
-    }
-}
+
  
  
 // ////////////////////////
@@ -29,15 +11,15 @@ let obj = {
 // console.log(c===d); //false
  
 // ////////
-let a = [{ count: 1 }];
-let b = [...a]; //does a and b has same location? no b = [{count:1}];
+// let a = [{ count: 1 }];
+// let b = [...a]; //does a and b has same location? no b = [{count:1}];
  
-b[0].count = 10; //b = [{count:10}];
+// b[0].count = 10; //b = [{count:10}];
  
-console.log(a);
-console.log(b);
-console.log(a === b);
-console.log(a[0] === b[0]);
+// console.log(a);
+// console.log(b);
+// console.log(a === b);
+// console.log(a[0] === b[0]);
  
 // //The spread operator creates a new outer array, but the nested object is still shared.
 // ///////////////
@@ -54,23 +36,6 @@ console.log(a[0] === b[0]);
 // /* Shallow copy: Creates a new outer object but shares references to nested objects with the original.
 // - Deep copy: Creates a fully independent copy, including nested objects, 
 // with no shared object references between the original and the copy. */
-
-// console.log(this);
-message = "Hello";
-// console.log(this.message)
-function outer(){
-    console.log(this.message);
-    function brand(){
-        // console.log(this);
-        // console.log(message);
-    }
-    function inner() {
-        console.log(message);
-    }
-    brand();
-    // inner();
-}
-outer();
  
 
 
@@ -78,7 +43,6 @@ outer();
 // console.log(x)
 // x = 20
 // console.log(x) // 10
-// // console.log(this)
 
 
 
@@ -132,3 +96,33 @@ outer();
 
 
 // why this inside a function refer to the windows object 
+
+// {} vs global variable in node environment, apply vs bind vs call
+
+const user = { name: 'Oleksandr' };
+const { role = "admin" } = user;
+
+console.log(user)
+
+// in which case might required || and ??
+
+
+
+// console.log(x == undefined); // true
+
+// var x;
+ 
+// (function () {
+
+//   console.log(x); // undefined
+
+//   var x = "local value";
+
+//   console.log(x)
+
+// })()
+
+// console.log(x)
+ 
+// console.log(globalThis)
+ 

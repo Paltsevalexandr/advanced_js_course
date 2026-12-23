@@ -1,23 +1,90 @@
-const employees = [
-  { name: "John", department: "IT" },
-  { name: "Sarah", department: "HR" },
-  { name: "Mike", department: "IT" },
-  { name: "Emma", department: "HR" },
-  { name: "David", department: "Finance" }
-];
+let obj = {
+  name: 'foobar',
+  getName() {
+    console.log(this)
+    console.log(this.name);
+  }
+}
+obj.getName();
+
+function foo() {
+  return {
+    name: 'obj name',
+    getName() {
+      console.log(this)
+      console.log(this.name);
+    }
+  }
+}
+let item = foo();
+item.getName();
+
+function asdf(obj = this) {
+  console.log(obj);
+}
+asdf();
+const abc = {
+  asdf,
+  getThis() {
+    console.log("======================")
+    asdf(this);
+    asdf.call(this)
+  }
+}
+abc.getThis();
+abc.asdf();
+
+const fff = {
+  name: 'abc', 
+  getThis: () => {
+    console.log(this);
+  }
+}
+fff.getThis();
 
 
-const departments = {};
 
-employees.forEach(employee => {
-    if(!departments[employee.department]) {
-        departments[employee.department] = [];
-    } 
-    departments[employee.department].push(employee.name);
-    // (departments[employee.department] ??= []).push(employee.name);
-});
+// console.log(this);
+let message = "Hello";
+let temp = this;
+// console.log(this.message)
+// console.log(this === temp)
+function outer(){
+    console.log(this === temp);
+    function brand(){
+        console.log(this === temp);
+        // console.log(message);
+    }
+    function inner() {
+        console.log(message);
+    }
+    brand();
+    // inner();
+}
+// outer();
 
-console.log(departments);
+
+
+// const employees = [
+//   { name: "John", department: "IT" },
+//   { name: "Sarah", department: "HR" },
+//   { name: "Mike", department: "IT" },
+//   { name: "Emma", department: "HR" },
+//   { name: "David", department: "Finance" }
+// ];
+
+
+// const departments = {};
+
+// employees.forEach(employee => {
+//     if(!departments[employee.department]) {
+//         departments[employee.department] = [];
+//     }
+//     departments[employee.department].push(employee.name);
+//     // (departments[employee.department] ??= []).push(employee.name);
+// });
+
+// console.log(departments);
 
 
 
